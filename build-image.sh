@@ -19,5 +19,5 @@ cd ../dns-lib && \
   mvn clean && mvn install -U && \
   cd ../entrada2 && \
   mvn clean && mvn package -U &&  \
-  docker build --platform=linux/amd64 --tag=sidnlabs/entrada2:$TOOL_VERSION . && \
+  docker buildx build --platform=linux/amd64,linux/arm64 --tag=sidnlabs/entrada2:$TOOL_VERSION --load . && \
   docker push sidnlabs/entrada2:$TOOL_VERSION
